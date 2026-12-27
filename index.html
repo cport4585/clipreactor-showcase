@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipReactor: long footage in, finished shorts out</title>
+<meta name="description" content="The system I built to run my own clipping work. AI agents make the creative calls; code does everything that can be measured.">
+<meta name="theme-color" content="#07090E">
+<meta property="og:title" content="ClipReactor">
+<meta property="og:description" content="Long footage in, finished shorts out. 800+ posts and almost 4.4 million views in its first six weeks.">
+<meta property="og:image" content="assets/img/social.png">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span>ClipReactor</a>
+  <nav aria-label="Sections">
+    <a href="#reel">Open a reel</a>
+    <a href="#how">How it works</a>
+    <a href="#checks">90 checks</a>
+    <a href="#results">Results</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="clip hero" id="hero" aria-labelledby="h-hero">
+    <h1 id="h-hero" class="stretch">
+      <span class="wide">Long footage in.</span>
+      <span class="tall">Finished <br>shorts out.</span>
+    </h1>
+
+    <div class="strip" id="strip" aria-hidden="true">
+      <div class="strip-frames" id="frames"></div>
+      <canvas class="strip-wave" id="stripWave"></canvas>
+      <div class="strip-dim" id="dims"></div>
+      <div class="strip-head" id="stripHead"></div>
+    </div>
+
+    <div class="hero-foot">
+      <p class="lead">ClipReactor is the system I built to run my own clipping work. AI agents make the creative calls, and code does everything that can be measured. In its first six weeks it published 800+ posts and reached almost 4.4 million views.</p>
+      <p class="acts">
+        <a class="btn" href="#reel">Open a reel</a>
+        <a class="btn ghost" href="#access">Ask for access</a>
+      </p>
+      <p class="fine">The footage on this page is a drawn sample, not a client's. The results are real.</p>
+    </div>
+
+    <div class="phone" id="phone">
+      <video id="heroVideo" src="assets/video/reel.mp4" poster="assets/img/reel-poster.jpg" muted loop playsinline preload="auto" aria-label="A finished sample reel: restoring a bike from 1984"></video>
+    </div>
+  </section>
+
+  <section class="clip open" id="reel" aria-labelledby="h-reel">
+    <div class="head">
+      <h2 id="h-reel">Take one apart</h2>
+      <p>This is an actual render of a drawn sample, with the plan the engine followed. Drag the playhead, or press play and watch each decision come up. The voice is synthetic tones, timed like real speech.</p>
+    </div>
+    <div class="bench">
+      <div class="stage"><video id="reelVideo" src="assets/video/reel.mp4" poster="assets/img/reel-poster.jpg" playsinline preload="metadata" aria-label="Sample reel being inspected"></video></div>
+      <div class="board">
+        <div class="now" aria-live="polite">
+          <p class="now-who" id="nowWho"></p>
+          <p class="now-text" id="nowText"></p>
+        </div>
+        <div class="lanes" id="lanes">
+          <div class="lane"><span class="lane-name">Picture</span><div class="track" id="tPicture"></div></div>
+          <div class="lane"><span class="lane-name">Subtitles</span><div class="track words" id="tWords"></div></div>
+          <div class="lane"><span class="lane-name">Voice</span><div class="track"><canvas id="tVoice"></canvas></div></div>
+          <div class="lane"><span class="lane-name">Music</span><div class="track"><canvas id="tMusic"></canvas></div></div>
+          <div class="lane"><span class="lane-name">Decisions</span><div class="track marks" id="tMarks"></div></div>
+          <input class="scrub" id="scrub" type="range" min="0" max="100" step="0.01" value="0" aria-label="Playhead">
+          <div class="playhead" id="playhead" aria-hidden="true"></div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="play" type="button">Play</button>
+          <button class="btn ghost" id="mute" type="button">Sound on</button>
+          <span class="clock" id="clock">0:00.0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clip how" id="how" aria-labelledby="h-how">
+    <div class="head">
+      <h2 id="h-how">Agents decide. Code guarantees.</h2>
+      <p>Ask a language model to “edit a video” and you leave the result to chance. So the work is split in two, and neither side does the other's job.</p>
+    </div>
+    <div class="split">
+      <div class="side"><h3>What needs judgement goes to eight agents</h3>
+        <ul class="chips"><li style="--w:5">Which moment is worth clipping</li><li style="--w:3">Which hook</li><li style="--w:3">Which title</li><li style="--w:4">Which song fits the message</li><li style="--w:4">What a correction really means</li></ul></div>
+      <div class="side"><h3>What can be measured stays in code</h3>
+        <ul class="chips code"><li style="--w:4">Cuts on real silences</li><li style="--w:3">Loudness</li><li style="--w:4">Subtitles off the face</li><li style="--w:4">The drop on the freeze</li><li style="--w:3">Schedules</li><li style="--w:3">Limits</li><li style="--w:3">Retries</li></ul></div>
+    </div>
+    <ol class="steps">
+      <li><h3>Read the footage</h3><p>Every word gets a start and an end, speakers are told apart by voice, and scenes are indexed.</p></li>
+      <li><h3>Propose an idea</h3><p>An agent picks a moment, a hook and a title, and has to show evidence for each.</p></li>
+      <li><h3>Write a plan</h3><p>The editor never touches video. It writes a plan, and a schema rejects anything invalid.</p></li>
+      <li><h3>Render it</h3><p>One plan always gives the same video: cuts, tracking, subtitles, music and mix.</p></li>
+      <li><h3>Measure it</h3><p>The finished file is measured against its plan and its rules. A failure goes back to the editor.</p></li>
+      <li><h3>Learn from the answer</h3><p>I approve or correct. Each correction changes how the agents decide next time.</p></li>
+    </ol>
+    <figure class="plan">
+      <figcaption>The plan behind the reel above, shortened and translated. A file like this is all the editing agent hands over.</figcaption>
+      <pre id="planCode" tabindex="0" aria-label="Edit plan"></pre>
+    </figure>
+  </section>
+
+  <section class="clip checks" id="checks" aria-labelledby="h-checks">
+    <div class="checks-in">
+      <div class="head">
+        <h2 id="h-checks"><span id="checkCount">90</span> checks before I see it</h2>
+        <p>Most of these exist because something once went wrong. A reel gets the ones that apply to its format, and any failure sends it back.</p>
+      </div>
+      <p class="wall" id="wall"></p>
+    </div>
+  </section>
+
+  <section class="clip desk" id="desk" aria-labelledby="h-desk">
+    <div class="head">
+      <h2 id="h-desk">One person runs it from here</h2>
+      <p>Ten screens in plain ES modules on Python's standard-library server. No framework, no build step, live updates. The interface is in Spanish because I use it every day.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Dashboard screens" id="tabs"></div>
+    <figure class="screen"><img id="shot" width="2880" height="1800" alt=""><figcaption id="shotText"></figcaption></figure>
+  </section>
+
+  <section class="clip results" id="results" aria-labelledby="h-results">
+    <div class="results-top">
+      <h2 id="h-results"><span class="big" id="bigViews">4,392,725</span> measured views</h2>
+      <p>From 790 measured posts on Instagram, TikTok and YouTube, all from the private system, up to 27 December 2026.</p>
+    </div>
+    <figure class="chart">
+      <figcaption>Total views, day by day</figcaption>
+      <div class="chart-box" id="chart" tabindex="0" role="img" aria-label="Total views grew from 190 on 13 November to 4.39 million on 27 December 2026"></div>
+      <details><summary>See the numbers</summary><div class="table-box"><table id="chartTable"><thead><tr><th scope="col">Day</th><th scope="col">Total views</th><th scope="col">Posts</th></tr></thead><tbody></tbody></table></div></details>
+    </figure>
+    <div class="best">
+      <h3>The five most viewed in the last 30 days</h3>
+      <ol id="best"></ol>
+    </div>
+  </section>
+
+  <section class="clip built" id="built" aria-labelledby="h-built">
+    <div class="head">
+      <h2 id="h-built">Built in 45 days, while it was running</h2>
+      <p>Each column is a day. Its height is the number of commits, grouped from the private repository by piece of work.</p>
+    </div>
+    <div class="days" id="days" role="img" aria-label="496 commits between 12 November and 27 December 2026, with work on 45 different days"></div>
+    <dl class="facts">
+      <div><dt>99,000 lines of Python</dt><dd>tests included, and 16,000 of JavaScript and CSS. Models are called only where judgement is needed.</dd></div>
+      <div><dt>1,457 tests</dt><dd>run on every push without touching a real account. One of them builds a whole campaign and renders four videos.</dd></div>
+      <div><dt>The scheduler is a program</dt><dd>It launches agents, watches their heartbeats, stops the ones that hang and verifies what they changed.</dd></div>
+      <div><dt>289 rules, 567 lessons</dt><dd>live as plain data. Every one can be read, corrected and traced to the decision it changes.</dd></div>
+    </dl>
+  </section>
+
+  <section class="clip access" id="access" aria-labelledby="h-access">
+    <h2 id="h-access" class="stretch"><span class="wide">The code is private.</span><span class="tall">Ask me for it.</span></h2>
+    <div class="access-foot">
+      <p>ClipReactor is proprietary and still in use, so this page shows what it does without giving it away. If you are reviewing my work, I can invite you to the repository.</p>
+      <p class="acts"><a class="btn dark" href="https://github.com/cport4585/clipreactor-showcase/issues/new?title=Access%20request">Ask for access</a><a class="btn ghost dark" href="https://github.com/cport4585">My GitHub profile</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><p>© 2026 cport4585. All rights reserved. Set in Anybody and Instrument Sans, both under the SIL Open Font License.</p></footer>
+
+<script src="assets/data/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
